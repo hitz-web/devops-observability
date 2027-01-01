@@ -1,98 +1,106 @@
-# Complete Observability System
+# Node.js Monitoring Application
 
-A DevOps portfolio project demonstrating application monitoring using Node.js, Prometheus, Grafana, and Docker.
-
-## Architecture
-
-```text
-Node.js Application (Port 3000)
-          |
-          | /metrics
-          v
-Prometheus (Port 9090)
-          |
-          | Metrics
-          v
-Grafana (Port 3001)
-          |
-          v
-Observability Dashboard
-```
+This application is part of the Complete Observability System project. It demonstrates application monitoring using Node.js, Express, Prometheus, and Grafana.
 
 ## Technologies Used
 
-- Node.js and Express.js
+- Node.js
+- Express.js
+- Prometheus
 - prom-client
 - Docker
-- Docker Compose
-- Prometheus
 - Grafana
 
-## Features
+## Application Endpoints
 
-- Application health monitoring
-- Prometheus metrics endpoint
-- HTTP request counter
-- HTTP request duration histogram
-- CPU and memory monitoring
-- Real-time Grafana dashboards
+| Endpoint | Description |
+|---|---|
+| `/` | Application homepage |
+| `/health` | Health check endpoint |
+| `/metrics` | Exposes application metrics for Prometheus |
+
+## Monitoring Metrics
+
+The application exposes the following metrics:
+
+- Node.js process CPU usage
+- Process memory usage
+- HTTP request count
+- HTTP request duration
+- Node.js runtime metrics
+
+## Installation and Setup
+
+### 1. Navigate to the application directory
+
+```bash
+cd app
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the application
+
+```bash
+node server.js
+```
+
+The application runs at:
+
+http://localhost:3000
+
+## Testing Endpoints
+
+Check application health:
+
+```bash
+curl http://localhost:3000/health
+```
+
+View application metrics:
+
+```bash
+curl http://localhost:3000/metrics
+```
+
+## Prometheus Integration
+
+Prometheus collects application metrics from the `/metrics` endpoint at:
+
+```text
+http://host.docker.internal:3000/metrics
+```
+
+## Grafana Dashboard
+
+Application metrics are visualized using Grafana dashboards.
+
+![Observability Dashboard](../screenshots/observability-dashboard.png)
 
 ## Project Structure
 
 ```text
-devops-observability/
-├── app/
-│   ├── server.js
-│   ├── package.json
-│   └── package-lock.json
-├── prometheus/
-│   └── prometheus.yml
-├── grafana/
-├── docker-compose.yml
+app/
+├── package.json
+├── package-lock.json
+├── server.js
 └── README.md
-```
-
-## Access Services
-
-| Service | URL |
-|---|---|
-| Node.js | http://localhost:3000 |
-| Health | http://localhost:3000/health |
-| Metrics | http://localhost:3000/metrics |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3001 |
-
-## Grafana Dashboard Panels
-
-1. Node.js CPU Usage
-2. HTTP Requests per Second
-3. Node.js Memory Usage
-4. HTTP Request Duration (P95)
-
-## Run the Project
-
-Start the Node.js application:
-
-```bash
-cd app
-npm install
-node server.js
-```
-
-In another terminal:
-
-```bash
-docker compose up -d
 ```
 
 ## Learning Outcomes
 
-- Application monitoring
-- Metrics collection
-- Prometheus configuration
-- Grafana dashboard creation
-- Docker Compose orchestration
+- Implemented application health monitoring.
+- Integrated Prometheus metrics using `prom-client`.
+- Exposed custom HTTP request metrics.
+- Prepared application metrics for visualization in Grafana.
+- Integrated the application into a Docker-based monitoring environment.
 
 ## Author
 
-Hitesh Sonawane
+**Hitesh Sonawane**
+
+DevOps | Cloud Computing | AWS | Docker | Monitoring
